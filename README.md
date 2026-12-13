@@ -44,6 +44,10 @@ rules/         constraints the agent must respect
 
 Load `SKILL.md` into an agent that supports skill bundles, then point it at a project. `rules/` is not optional reading — it holds the constraints that keep generated edits loadable.
 
+> **Original usage example by YGtemple**
+>
+> In a copy of the draft, shift the first three subtitles 0.3 seconds later without changing their durations. Show me the old and new start times so I can check the sync before applying the shift to the rest.
+
 ## Notes
 
 Verified against CapCut's draft format as of writing. The format is undocumented and changes; check `docs/` for the versions this was tested on before relying on it.
