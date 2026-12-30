@@ -1,57 +1,20 @@
-<div align="right">
+# 剪映与 CapCut 剪辑技能
 
-**[English](README.md)** · [简体中文](README.zh-CN.md)
+我把剪映和 CapCut 中常见的自动化剪辑步骤整理成技能文档，按任务选择界面操作或草稿 JSON 路径。我的重点是让素材、时间线、字幕和导出结果能够逐步核对。
 
-</div>
+## 从这里开始
 
-# jianying-editor-skill
+| 文件或目录 | 内容 |
+| --- | --- |
+| [SKILL.md](SKILL.md) | 技能入口与剪辑流程 |
+| [docs/](docs/) | 操作与草稿结构说明 |
+| [prompts/](prompts/) | 剪辑任务提示词 |
+| [rules/](rules/) | 执行约束与检查规则 |
 
-Automating CapCut / JianYing — through the UI, or by writing the draft file directly.
+## 使用方法
 
-<sub>Skill · `SKILL.md` + prompts + rules</sub>
+先阅读 SKILL.md，并说明系统、剪辑软件版本、素材位置、目标片长和输出规格。操作现有项目之前保留草稿副本；涉及 JSON 修改时先确认当前草稿结构，再回到软件中检查时间线和导出效果。
 
----
+## 当前状态
 
-## Two ways in
-
-Editing software can be automated two ways, and they fail differently:
-
-| Approach | Strength | Weakness |
-|---|---|---|
-| Drive the UI | works on any version | breaks on layout changes, slow, hard to verify |
-| Write the draft file | precise, fast, diffable | breaks when the format changes |
-
-This skill keeps both, and documents when to use which. The UI path is for actions the draft format cannot express; the draft path is for anything structural — clip order, timing, transitions.
-
-## What the skill covers
-
-- Draft project structure (the JSON that CapCut reads)
-- Clip, track and keyframe representation
-- Transition and effect parameters
-- Text and subtitle timing
-- Export settings
-
-## Layout
-
-```
-SKILL.md       the method, 16 KB
-docs/          reference notes
-prompts/       prompt templates for the agent
-rules/         constraints the agent must respect
-```
-
-## Using it
-
-Load `SKILL.md` into an agent that supports skill bundles, then point it at a project. `rules/` is not optional reading — it holds the constraints that keep generated edits loadable.
-
-> **Original usage example by YGtemple**
->
-> In a copy of the draft, shift the first three subtitles 0.3 seconds later without changing their durations. Show me the old and new start times so I can check the sync before applying the shift to the rest.
-
-## Notes
-
-Verified against CapCut's draft format as of writing. The format is undocumented and changes; check `docs/` for the versions this was tested on before relying on it.
-
-## License
-
-MIT
+这是给本地创作工具读取的方法文档。实际操作需要安装剪映或 CapCut 并具备相应控制能力；不同版本的草稿结构和界面会变化。
